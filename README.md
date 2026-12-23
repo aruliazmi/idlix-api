@@ -63,7 +63,7 @@ Server listens on `127.0.0.1:$PORT` (default `3210`). Put a reverse proxy in fro
 | GET | `/api/search?q=` | Search |
 | GET | `/api/leaderboard` | Monthly leaderboard |
 | GET | `/api/genre` | Genre list |
-| GET | `/api/genre/:slug/:page` | Titles in a genre (36 per page) |
+| GET | `/api/genre/:slug/:page` | Titles in a genre (36 per page), optional `?sort=releaseDate` |
 | GET | `/api/country`, `/api/year`, `/api/network` | Same pattern as genre |
 | GET | `/media/:sid/:name` | HLS relay (playlists, init, segments) |
 

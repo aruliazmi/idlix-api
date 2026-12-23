@@ -89,8 +89,8 @@ async function getCategoryIndex(category) {
   return items;
 }
 
-async function getCategoryBrowse(category, value, type, page = 1) {
-  const key = buildKey([category, value, type || 'all', `page-${page}`]);
+async function getCategoryBrowse(category, value, type, page = 1, sort = 'createdAt') {
+  const key = buildKey([category, value, type || 'all', `page-${page}`, sort]);
   if (cache.isHit(key, CACHE_TTL.page)) return cache.get(key);
 
   const isSeries = type === 'series';
@@ -108,7 +108,7 @@ async function getCategoryBrowse(category, value, type, page = 1) {
       .filter(i => !type || i.type === type);
   } else {
     // The API uses query params matching the category name (e.g., ?country=us)
-    const qs = `${category}=${encodeURIComponent(value)}&page=${page}&limit=36&sort=createdAt`;
+    const qs = `${category}=${encodeURIComponent(value)}&page=${page}&limit=36&sort=${encodeURIComponent(sort)}`;
     const data = await httpClient.getJson(`${apiPath}?${qs}`);
     items = (data?.data || []).map(mapApiItem).filter(Boolean);
   }
