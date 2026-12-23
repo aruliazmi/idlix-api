@@ -9,6 +9,9 @@ const router = Router();
 /** GET /api/movie */
 router.get('/', movieController.browse);
 
+/** GET /api/movie/page/:page */
+router.get('/page/:page', validatePage, movieController.browsePage);
+
 /** GET /api/movie/trending */
 router.get('/trending', movieController.trending);
 

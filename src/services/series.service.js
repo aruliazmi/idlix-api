@@ -157,8 +157,22 @@ async function getEpisodeStreamData(slug, season, episode) {
   return result;
 }
 
+
+async function getBrowsePage(page) {
+  const p = Math.max(1, parseInt(page, 10) || 1);
+  const key = `series.browse.${p}`;
+  if (cache.isHit(key, CACHE_TTL.page)) return cache.get(key);
+
+  const data = await httpClient.getJson(`/api/series?page=${p}&limit=36&sort=createdAt`);
+  const items = (data?.data || []).map(mapApiItem).filter(Boolean);
+
+  cache.set(key, items);
+  return items;
+}
+
 module.exports = {
   getBrowse,
+  getBrowsePage,
   getTrending,
 
   getDetail,

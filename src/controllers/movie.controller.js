@@ -13,6 +13,15 @@ exports.browse = async (req, res, next) => {
 };
 
 
+exports.browsePage = async (req, res, next) => {
+  try {
+    const data = await movieService.getBrowsePage(req.params.page);
+    success(res, data);
+  } catch (err) {
+    next(err);
+  }
+};
+
 exports.trending = async (req, res, next) => {
   try {
     const data = await movieService.getTrending();

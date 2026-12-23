@@ -48,11 +48,13 @@ Server listens on `127.0.0.1:$PORT` (default `3210`). Put a reverse proxy in fro
 | GET | `/api/home` | Homepage content (flat) |
 | GET | `/api/home/sections` | Homepage content grouped by section |
 | GET | `/api/movie` | Movie list |
+| GET | `/api/movie/page/:page` | Movie list (36 per page) |
 | GET | `/api/movie/trending` | Trending movies |
 | GET | `/api/movie/trending/:page` | Trending movies (paged) |
 | GET | `/api/movie/:slug` | Movie detail (cast, genres, rating, …) |
 | GET | `/api/movie/:slug/stream` | Movie stream (HLS relay URL + subtitles) |
 | GET | `/api/series` | Series list |
+| GET | `/api/series/page/:page` | Series list (36 per page) |
 | GET | `/api/series/trending` | Trending series |
 | GET | `/api/series/:slug` | Series detail (seasons summary, cast, …) |
 | GET | `/api/series/:slug/season/:season` | Season with episode list |

@@ -112,4 +112,17 @@ async function getStreamData(slug) {
   return result;
 }
 
-module.exports = { getBrowse, getTrending, getTrendingPage, getDetail, getStreamData };
+
+async function getBrowsePage(page) {
+  const p = Math.max(1, parseInt(page, 10) || 1);
+  const key = `movie.browse.${p}`;
+  if (cache.isHit(key, CACHE_TTL.page)) return cache.get(key);
+
+  const data = await httpClient.getJson(`/api/movies?page=${p}&limit=36&sort=createdAt`);
+  const items = (data?.data || []).map(mapApiItem).filter(Boolean);
+
+  cache.set(key, items);
+  return items;
+}
+
+module.exports = { getBrowse, getBrowsePage, getTrending, getTrendingPage, getDetail, getStreamData };
