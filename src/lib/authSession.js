@@ -29,7 +29,7 @@ async function login() {
 
   const res = await browserFetch(`${BASE_URL}/api/auth/login`, {
     method: 'POST',
-    body: JSON.stringify({ identifier: IDLIX_USERNAME, password: IDLIX_PASSWORD }),
+    body: JSON.stringify({ identifier: IDLIX_USERNAME, password: IDLIX_PASSWORD, replaceExistingSessions: true }),
     headers: {
       'accept': 'application/json',
       'content-type': 'application/json',
